@@ -179,6 +179,7 @@ public partial class Tournaments
 		("small", "S", "Small PV boards"),
 		("medium", "M", "Medium PV boards"),
 		("large", "L", "Large PV boards"),
+		("xlarge", "XL", "Extra large PV boards, growing with the window"),
 	};
 
 	/// The mode in force: this screen's choice, else what tournament.json says, else medium.
@@ -217,6 +218,7 @@ public partial class Tournaments
 		["small"] = 0.23,
 		["medium"] = 0.29,
 		["large"] = 0.35,
+		["xlarge"] = 0.42,
 	};
 
 	/// <summary>
@@ -250,7 +252,9 @@ public partial class Tournaments
 		{
 			if (pvRowWidthPx <= 0 || !PvBoardShare.TryGetValue(PvBoardMode, out var share))
 				return null;
-			return (int)Math.Round(Math.Min(pvRowWidthPx, PvBoardRowCeilingPx) * share);
+			// XL is the one mode without the ceiling: it is for a screen that has the room.
+			var row = PvBoardMode == "xlarge" ? pvRowWidthPx : Math.Min(pvRowWidthPx, PvBoardRowCeilingPx);
+			return (int)Math.Round(row * share);
 		}
 	}
 

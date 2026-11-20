@@ -40,7 +40,7 @@ namespace WebGUI.Components.Pages.TournamentPages;
 public partial class Tournaments
 {
 	Chess.Board board = new ChessLibrary.Chess.Board();
-	List<string> validSizes = ["small", "medium", "large"];
+	List<string> validSizes = ["small", "medium", "large", "xlarge"];
 	private int height = 100;
 	private bool shouldCycle;
 	private ThreadSafeBoardState boardState = new();

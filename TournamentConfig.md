@@ -177,7 +177,7 @@ charts 200 px; PV boards on, small.
 - **Sizes**:
   - **LiveChartHeight** (optional): Height of the live chart, which is MCTS charts (typically Lc0 and Ceres) for Top N visited moves and Top N Q-values (eval). Used until the screen has a height of its own.
   - **MoveChartHeight** (optional): Height of the move chart, which is regular Eval, NPS, NPM and Time charts. Same rule.
-  - **PVboardSize** (optional): Size of the PV board, `small`, `medium` or `large`. The corner control's choice wins once made.
+  - **PVboardSize** (optional): Size of the PV board, `small`, `medium`, `large` or `xlarge` (grows with the window, no upper limit). The corner control's choice wins once made.
   - **LogoSize**: Maximum size for engine logos. Format: "WxH" (e.g., "150x100") for width x height, or "N" for square (e.g., "120" for 120x120). Empty string or omitted uses default sizing. These values act as upper bounds; logos still shrink on narrow screens.
   - **MainLogoSize**: Maximum size for the main logo in the middle of the engine panel (the image `MainLogoFileName` points at). Same format as LogoSize. Empty string or omitted means 240x130. An upper bound, like LogoSize: the logo still shrinks with the panel on narrow screens, it just never grows past this.
 - **Charts** (optional, every field; the corner control and Appearance override them per screen):

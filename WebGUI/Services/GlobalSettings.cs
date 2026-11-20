@@ -185,7 +185,7 @@ public class GlobalSettings
         /// 0 means not set.
         public int LiveChartHeight { get; set; }
         public int MoveChartHeight { get; set; }
-        /// "off", "small", "medium", "large", or "" for not set.
+        /// "off", "small", "medium", "large", "xlarge", or "" for not set.
         public string PvBoard { get; set; } = "";
 
         // Which charts and panels the page shows, and how the charts are drawn. Every one is
