@@ -122,6 +122,17 @@ public partial class Tournaments
 		_ = InvokeAsync(OnBoardSizeChanged);
 	}
 
+	/// The name/description/setup block above the engine panel. Screen only, shown unless turned off.
+	private bool ShowDescription => ScreenLayout?.ShowDescription ?? true;
+
+	private void ToggleDescription()
+	{
+		var settings = SettingsService.Settings;
+		settings.TournamentLayoutForWrite(fontScaleScreenKey).ShowDescription = !ShowDescription;
+		SettingsService.Save(settings);
+		_ = InvokeAsync(OnBoardSizeChanged);   // everything below it moves
+	}
+
 	// ── Chart height ─────────────────────────────────────────────────────────────
 	// The same three layers as the text: a height per screen (or the file's, or 200), a nudge
 	// on the corner control, and "save" folding the nudge into the height. Seven charts can

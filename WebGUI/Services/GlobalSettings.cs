@@ -201,6 +201,8 @@ public class GlobalSettings
         // BestMoveWithPolicy is deliberately NOT here: the feature is not ready to ship, so it
         // stays a flag in tournament.json with no control in the GUI.
         public bool? ShowCrosstableBetweenGames { get; set; }
+        /// The tournament name/description/setup block above the engine panel; null = shown.
+        public bool? ShowDescription { get; set; }
         /// Where the crosstable goes in the left column: "cycle", "below" or "none"; "" = not set.
         public string CrosstableWithStandings { get; set; } = "";
         /// Lines in the MCTS charts; 0 or null = not set.

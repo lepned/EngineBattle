@@ -667,6 +667,7 @@
         ("ShowNodes", "Nodes per move chart"),
         ("UseNpm", "Nodes per move in the standings, instead of per second"),
         ("ShowCrosstableBetweenGames", "Crosstable between games"),
+        ("ShowDescription", "Tournament name, description and setup"),
     };
     private const string CrosstableKey = "CrosstableWithStandings";
     private static readonly (string Key, string Label, string Min, string Max, string Step)[] DisplayNumbers =
@@ -912,6 +913,7 @@
         d["ShowEval"] = Flag(l?.ShowEval); d["ShowNps"] = Flag(l?.ShowNps); d["ShowTime"] = Flag(l?.ShowTime);
         d["ShowNodes"] = Flag(l?.ShowNodes); d["UseNpm"] = Flag(l?.UseNpm);
         d["ShowCrosstableBetweenGames"] = Flag(l?.ShowCrosstableBetweenGames);
+        d["ShowDescription"] = Flag(l?.ShowDescription);
         d[CrosstableKey] = l?.CrosstableWithStandings is "cycle" or "below" or "none" ? l.CrosstableWithStandings : "";
         d["NumberOfLines"] = l?.NumberOfLines is > 0 ? l.NumberOfLines.Value.ToString() : "";
         d["Qdiff"] = l?.Qdiff is > 0 ? l.Qdiff.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
@@ -930,6 +932,7 @@
         "ShowNodes" => Followed.Charts.ShowNodes,
         "UseNpm" => Followed.UseNPM,
         "ShowCrosstableBetweenGames" => Followed.ShowCrosstableBetweenGames,
+        "ShowDescription" => true,   // not in tournament.json: shown unless this screen says otherwise
         _ => false
     };
 
@@ -962,6 +965,7 @@
             case "ShowNodes": l.ShowNodes = flag; break;
             case "UseNpm": l.UseNpm = flag; break;
             case "ShowCrosstableBetweenGames": l.ShowCrosstableBetweenGames = flag; break;
+            case "ShowDescription": l.ShowDescription = flag; break;
             case CrosstableKey: l.CrosstableWithStandings = v is "cycle" or "below" or "none" ? v : ""; break;
             case "NumberOfLines": l.NumberOfLines = int.TryParse(v, out var n) && n > 0 ? n : null; break;
             case "Qdiff": l.Qdiff = double.TryParse(v.Replace(',', '.'), System.Globalization.NumberStyles.Float, inv, out var q) && q > 0 ? q : null; break;
